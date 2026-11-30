@@ -14,3 +14,12 @@ class Solution:
             b>>=1
             c>>=1
         return flip
+
+# appraoach 2
+class Solution:
+    def minFlips(self, a: int, b: int, c: int) -> int:
+        # by bit manipulation 
+        # XOR of a|b with c gives bit count of unmatched
+        # a&b gives count of missed 2 flip case counted as 1
+        t=(a|b)^c
+        return  t.bit_count()+(t&(a&b)).bit_count()
