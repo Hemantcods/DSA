@@ -1,3 +1,4 @@
+import queue
 class Solution:
     def TopologicalSort(self,n,adj):
         visited=[False]*n
@@ -15,8 +16,26 @@ class Solution:
         while st:
             res.append(st.pop())
         return res
-
-
+    # Topological Soring in BFS(Kahn's Algorithm)
+    def KahnsAlgBFS(self,n,adj):
+        indegree=[0]*n
+        for u in adj.keys():
+            for v in adj[u]:
+                indegree[v]+=1
+        q = queue.Queue(maxsize=n)
+        for i in range(n):
+            if indegree[i]==0:
+                q.put(i)
+                
+        # Simple BFS
+        res=[]
+        while q:
+             cur=q.get()
+             res.append(cur)
+             for v in adj[cur]:
+                 indegree[v]-=1
+                 if indegree[v]==0:
+                     q.put(v)
 if __name__ == "__main__":
     # Example DAG: 5 -> 2 -> 3 -> 1, also 5 -> 0, 4 -> 0, 4 -> 1
     n = 6
@@ -37,4 +56,3 @@ if __name__ == "__main__":
     
     
                 
-            
