@@ -1,4 +1,4 @@
-from collections import deque
+import  heapq
 class Solution:
     def dijkstra(self, adj: list[list[list[int]]], source: int) -> list[int]:
         n=len(adj)
