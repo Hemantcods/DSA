@@ -22,3 +22,17 @@ class Solution:
             return 
         solve(presses,[True]*n)
         return len(s)
+
+# Optimal Solution
+class Solution:
+    def flipLights(self, n: int, presses: int) -> int:
+        n=min(n,3)
+        if presses==0:
+            return 1
+        if presses==1:
+            return n+presses
+        if presses==2:
+            arr=[2,4,7]
+            return arr[n-1]
+        arr=[2,4,8]
+        return arr[n-1]
